@@ -14,6 +14,15 @@ if ($rows.Count -eq 0) {
     throw 'The input data file contains no records.'
 }
 
+$stateCounts = @(
+    $rows |
+        Group-Object -Property {
+            $state = ([string]$_.stateProvince).Trim()
+            if ([string]::IsNullOrWhiteSpace($state)) { 'Nao informado' } else { $state }
+        } |
+        Sort-Object -Property Count -Descending
+)
+
 $records = New-Object 'System.Collections.Generic.List[object]'
 $invalidCoordinates = 0
 foreach ($row in $rows) {
@@ -101,7 +110,7 @@ foreach ($record in $visibleRecords) {
 $mapUrl = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson'
 $map = Invoke-RestMethod -Uri $mapUrl -TimeoutSec 30
 
-$svgWidth = 920
+$svgWidth = 1420
 $svgHeight = 850
 $mapLeft = 50.0
 $mapTop = 112.0
@@ -127,7 +136,7 @@ $svg.Add('<?xml version="1.0" encoding="UTF-8"?>')
 $svg.Add("<svg xmlns=""http://www.w3.org/2000/svg"" width=""$svgWidth"" height=""$svgHeight"" viewBox=""0 0 $svgWidth $svgHeight"">")
 $svg.Add('<title>Registros de vaga-lumes no Brasil</title>')
 $svg.Add('<desc>Mapa dos registros georreferenciados. As cinco especies mais registradas tem cores distintas; outras especies sao bege e registros sem identificacao especifica sao cinza.</desc>')
-$svg.Add('<style>text{font-family:Arial,Helvetica,sans-serif;fill:#25343a}.title{font-size:30px;font-weight:700}.subtitle{font-size:15px;fill:#52636a}.legend-title{font-size:18px;font-weight:700}.legend-text{font-size:14px}.small{font-size:12px;fill:#52636a}.grid-label{font-size:11px;fill:#718087}</style>')
+$svg.Add('<style>text{font-family:Arial,Helvetica,sans-serif;fill:#25343a}.title{font-size:30px;font-weight:700}.subtitle{font-size:15px;fill:#52636a}.legend-title{font-size:18px;font-weight:700}.legend-text{font-size:14px}.state-text{font-size:12px}.small{font-size:12px;fill:#52636a}.grid-label{font-size:11px;fill:#718087}</style>')
 $svg.Add('<rect width="100%" height="100%" fill="#ffffff"/>')
 $svg.Add('<defs><clipPath id="map-clip"><rect x="' + (Format-Number $mapLeft) + '" y="' + (Format-Number $mapTop) + '" width="' + (Format-Number $mapWidth) + '" height="' + (Format-Number $mapHeight) + '"/></clipPath></defs>')
 $svg.Add('<text class="title" x="50" y="52">Registros de vaga-lumes no Brasil</text>')
@@ -230,9 +239,52 @@ $svg.Add('<text class="small" x="' + (Format-Number $legendLeft) + '" y="' + (Fo
 $svg.Add('<text class="small" x="' + (Format-Number $legendLeft) + '" y="' + (Format-Number ($noteY + 62)) + '">O CSV nao identifica o bioma; nao foi aplicado</text>')
 $svg.Add('<text class="small" x="' + (Format-Number $legendLeft) + '" y="' + (Format-Number ($noteY + 79)) + '">filtro espacial pelo limite da Mata Atlantica.</text>')
 
+$stateChartCenterX = 1010.0
+$stateChartCenterY = 375.0
+$stateChartRadius = 123.0
+$stateLegendX = 1155.0
+$stateLegendY = 225.0
+$statePalette = @(
+    '#1B9E77', '#D95F02', '#7570B3', '#E7298A', '#66A61E',
+    '#E6AB02', '#A6761D', '#1F78B4', '#B2DF8A', '#FB9A99',
+    '#CAB2D6', '#FDBF6F', '#B15928', '#8DD3C7', '#BC80BD'
+)
+$stateTotal = 0
+foreach ($state in $stateCounts) {
+    $stateTotal += $state.Count
+}
+
+$svg.Add('<text class="legend-title" x="885" y="185">Registros por estado</text>')
+$stateStartAngle = -90.0
+for ($i = 0; $i -lt $stateCounts.Count; $i++) {
+    $state = $stateCounts[$i]
+    $sliceAngle = 360.0 * $state.Count / $stateTotal
+    $endAngle = $stateStartAngle + $sliceAngle
+    $startRadians = $stateStartAngle * [math]::PI / 180.0
+    $endRadians = $endAngle * [math]::PI / 180.0
+    $startX = $stateChartCenterX + $stateChartRadius * [math]::Cos($startRadians)
+    $startY = $stateChartCenterY + $stateChartRadius * [math]::Sin($startRadians)
+    $endX = $stateChartCenterX + $stateChartRadius * [math]::Cos($endRadians)
+    $endY = $stateChartCenterY + $stateChartRadius * [math]::Sin($endRadians)
+    $largeArc = if ($sliceAngle -gt 180.0) { 1 } else { 0 }
+    $sliceColor = $statePalette[$i % $statePalette.Count]
+    $slicePath = 'M ' + (Format-Number $stateChartCenterX) + ' ' + (Format-Number $stateChartCenterY) +
+        ' L ' + (Format-Number $startX) + ' ' + (Format-Number $startY) +
+        ' A ' + (Format-Number $stateChartRadius) + ' ' + (Format-Number $stateChartRadius) +
+        ' 0 ' + $largeArc + ' 1 ' + (Format-Number $endX) + ' ' + (Format-Number $endY) + ' Z'
+    $stateName = [System.Security.SecurityElement]::Escape($state.Name)
+    $stateCountText = $state.Count.ToString('N0', $culture)
+    $statePercent = (100.0 * $state.Count / $stateTotal).ToString('0.0', $culture)
+    $svg.Add('<path d="' + $slicePath + '" fill="' + $sliceColor + '" stroke="#ffffff" stroke-width="1.5"><title>' + $stateName + ': ' + $stateCountText + ' (' + $statePercent + '%)</title></path>')
+    $svg.Add('<rect x="' + (Format-Number $stateLegendX) + '" y="' + (Format-Number ($stateLegendY - 9)) + '" width="11" height="11" rx="2" fill="' + $sliceColor + '"/>')
+    $svg.Add('<text class="state-text" x="' + (Format-Number ($stateLegendX + 18)) + '" y="' + (Format-Number $stateLegendY) + '">' + $stateName + ' (' + $stateCountText + ', ' + $statePercent + '%)</text>')
+    $stateLegendY += 22
+    $stateStartAngle = $endAngle
+}
+
 $footer = 'Registros de esp&#233;cimes preservados; os pontos n&#227;o representam abund&#226;ncia na natureza.'
 $svg.Add('<text class="small" x="50" y="825">' + $footer + '</text>')
-$svg.Add('<text class="small" text-anchor="end" x="895" y="825">Base cartografica: Natural Earth.</text>')
+$svg.Add('<text class="small" text-anchor="end" x="1395" y="825">Base cartografica: Natural Earth.</text>')
 $svg.Add('</svg>')
 
 Set-Content -LiteralPath $outputPath -Value ($svg -join [Environment]::NewLine) -Encoding UTF8

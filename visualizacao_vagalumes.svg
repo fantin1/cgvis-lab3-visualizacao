@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="920" height="850" viewBox="0 0 920 850">
+<svg xmlns="http://www.w3.org/2000/svg" width="1420" height="850" viewBox="0 0 1420 850">
 <title>Registros de vaga-lumes no Brasil</title>
 <desc>Mapa dos registros georreferenciados. As cinco especies mais registradas tem cores distintas; outras especies sao bege e registros sem identificacao especifica sao cinza.</desc>
-<style>text{font-family:Arial,Helvetica,sans-serif;fill:#25343a}.title{font-size:30px;font-weight:700}.subtitle{font-size:15px;fill:#52636a}.legend-title{font-size:18px;font-weight:700}.legend-text{font-size:14px}.small{font-size:12px;fill:#52636a}.grid-label{font-size:11px;fill:#718087}</style>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#25343a}.title{font-size:30px;font-weight:700}.subtitle{font-size:15px;fill:#52636a}.legend-title{font-size:18px;font-weight:700}.legend-text{font-size:14px}.state-text{font-size:12px}.small{font-size:12px;fill:#52636a}.grid-label{font-size:11px;fill:#718087}</style>
 <rect width="100%" height="100%" fill="#ffffff"/>
 <defs><clipPath id="map-clip"><rect x="50" y="112" width="485" height="595"/></clipPath></defs>
 <text class="title" x="50" y="52">Registros de vaga-lumes no Brasil</text>
@@ -3354,6 +3354,49 @@
 <text class="small" x="585" y="586">ou sem esp&#233;cie informada.</text>
 <text class="small" x="585" y="611">O CSV nao identifica o bioma; nao foi aplicado</text>
 <text class="small" x="585" y="628">filtro espacial pelo limite da Mata Atlantica.</text>
+<text class="legend-title" x="885" y="185">Registros por estado</text>
+<path d="M 1010 375 L 1010 252 A 123 123 0 0 1 1051.05 490.95 Z" fill="#1B9E77" stroke="#ffffff" stroke-width="1.5"><title>Rio de Janeiro: 1,342 (44.6%)</title></path>
+<rect x="1155" y="216" width="11" height="11" rx="2" fill="#1B9E77"/>
+<text class="state-text" x="1173" y="225">Rio de Janeiro (1,342, 44.6%)</text>
+<path d="M 1010 375 L 1051.05 490.95 A 123 123 0 0 1 909.52 445.94 Z" fill="#D95F02" stroke="#ffffff" stroke-width="1.5"><title>Sao Paulo: 621 (20.6%)</title></path>
+<rect x="1155" y="238" width="11" height="11" rx="2" fill="#D95F02"/>
+<text class="state-text" x="1173" y="247">Sao Paulo (621, 20.6%)</text>
+<path d="M 1010 375 L 909.52 445.94 A 123 123 0 0 1 892.18 339.69 Z" fill="#7570B3" stroke="#ffffff" stroke-width="1.5"><title>Parana: 434 (14.4%)</title></path>
+<rect x="1155" y="260" width="11" height="11" rx="2" fill="#7570B3"/>
+<text class="state-text" x="1173" y="269">Parana (434, 14.4%)</text>
+<path d="M 1010 375 L 892.18 339.69 A 123 123 0 0 1 913.67 298.51 Z" fill="#E7298A" stroke="#ffffff" stroke-width="1.5"><title>Minas Gerais: 182 (6.0%)</title></path>
+<rect x="1155" y="282" width="11" height="11" rx="2" fill="#E7298A"/>
+<text class="state-text" x="1173" y="291">Minas Gerais (182, 6.0%)</text>
+<path d="M 1010 375 L 913.67 298.51 A 123 123 0 0 1 940.85 273.28 Z" fill="#66A61E" stroke="#ffffff" stroke-width="1.5"><title>Santa Catarina: 145 (4.8%)</title></path>
+<rect x="1155" y="304" width="11" height="11" rx="2" fill="#66A61E"/>
+<text class="state-text" x="1173" y="313">Santa Catarina (145, 4.8%)</text>
+<path d="M 1010 375 L 940.85 273.28 A 123 123 0 0 1 968.47 259.22 Z" fill="#E6AB02" stroke="#ffffff" stroke-width="1.5"><title>Espirito Santo: 121 (4.0%)</title></path>
+<rect x="1155" y="326" width="11" height="11" rx="2" fill="#E6AB02"/>
+<text class="state-text" x="1173" y="335">Espirito Santo (121, 4.0%)</text>
+<path d="M 1010 375 L 968.47 259.22 A 123 123 0 0 1 989.05 253.8 Z" fill="#A6761D" stroke="#ffffff" stroke-width="1.5"><title>Pernambuco: 83 (2.8%)</title></path>
+<rect x="1155" y="348" width="11" height="11" rx="2" fill="#A6761D"/>
+<text class="state-text" x="1173" y="357">Pernambuco (83, 2.8%)</text>
+<path d="M 1010 375 L 989.05 253.8 A 123 123 0 0 1 998.21 252.57 Z" fill="#1F78B4" stroke="#ffffff" stroke-width="1.5"><title>Bahia: 36 (1.2%)</title></path>
+<rect x="1155" y="370" width="11" height="11" rx="2" fill="#1F78B4"/>
+<text class="state-text" x="1173" y="379">Bahia (36, 1.2%)</text>
+<path d="M 1010 375 L 998.21 252.57 A 123 123 0 0 1 1005.38 252.09 Z" fill="#B2DF8A" stroke="#ffffff" stroke-width="1.5"><title>Rio Grande do Sul: 28 (0.9%)</title></path>
+<rect x="1155" y="392" width="11" height="11" rx="2" fill="#B2DF8A"/>
+<text class="state-text" x="1173" y="401">Rio Grande do Sul (28, 0.9%)</text>
+<path d="M 1010 375 L 1005.38 252.09 A 123 123 0 0 1 1008.2 252.01 Z" fill="#FB9A99" stroke="#ffffff" stroke-width="1.5"><title>Ceara: 11 (0.4%)</title></path>
+<rect x="1155" y="414" width="11" height="11" rx="2" fill="#FB9A99"/>
+<text class="state-text" x="1173" y="423">Ceara (11, 0.4%)</text>
+<path d="M 1010 375 L 1008.2 252.01 A 123 123 0 0 1 1008.72 252.01 Z" fill="#CAB2D6" stroke="#ffffff" stroke-width="1.5"><title>Mato Grosso do Sul: 2 (0.1%)</title></path>
+<rect x="1155" y="436" width="11" height="11" rx="2" fill="#CAB2D6"/>
+<text class="state-text" x="1173" y="445">Mato Grosso do Sul (2, 0.1%)</text>
+<path d="M 1010 375 L 1008.72 252.01 A 123 123 0 0 1 1009.23 252 Z" fill="#FDBF6F" stroke="#ffffff" stroke-width="1.5"><title>Sergipe: 2 (0.1%)</title></path>
+<rect x="1155" y="458" width="11" height="11" rx="2" fill="#FDBF6F"/>
+<text class="state-text" x="1173" y="467">Sergipe (2, 0.1%)</text>
+<path d="M 1010 375 L 1009.23 252 A 123 123 0 0 1 1009.74 252 Z" fill="#B15928" stroke="#ffffff" stroke-width="1.5"><title>Rio Grande do Norte: 2 (0.1%)</title></path>
+<rect x="1155" y="480" width="11" height="11" rx="2" fill="#B15928"/>
+<text class="state-text" x="1173" y="489">Rio Grande do Norte (2, 0.1%)</text>
+<path d="M 1010 375 L 1009.74 252 A 123 123 0 0 1 1010 252 Z" fill="#8DD3C7" stroke="#ffffff" stroke-width="1.5"><title>Piaui: 1 (0.0%)</title></path>
+<rect x="1155" y="502" width="11" height="11" rx="2" fill="#8DD3C7"/>
+<text class="state-text" x="1173" y="511">Piaui (1, 0.0%)</text>
 <text class="small" x="50" y="825">Registros de esp&#233;cimes preservados; os pontos n&#227;o representam abund&#226;ncia na natureza.</text>
-<text class="small" text-anchor="end" x="895" y="825">Base cartografica: Natural Earth.</text>
+<text class="small" text-anchor="end" x="1395" y="825">Base cartografica: Natural Earth.</text>
 </svg>
