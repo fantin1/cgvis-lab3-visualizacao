@@ -73,19 +73,19 @@ $topSpecies = @(
         Where-Object { $_.Rank -eq 'SPECIES' -and -not [string]::IsNullOrWhiteSpace($_.Species) } |
         Group-Object -Property Species |
         Sort-Object -Property Count -Descending |
-        Select-Object -First 5
+        Select-Object -First 3
 )
-if ($topSpecies.Count -ne 5) {
-    throw 'Could not determine five species with identified records.'
+if ($topSpecies.Count -ne 3) {
+    throw 'Could not determine three species with identified records.'
 }
 
-$topColors = @('#D55E00', '#0072B2', '#009E73', '#CC79A7', '#E69F00')
+$topColors = @('#D55E00', '#0072B2', '#009E73')
 $topColorBySpecies = @{}
 for ($i = 0; $i -lt $topSpecies.Count; $i++) {
     $topColorBySpecies[$topSpecies[$i].Name] = $topColors[$i]
 }
 
-$otherColor = '#D8C3A5'
+$otherColor = '#F1C40F'
 $unidentifiedColor = '#7A7A7A'
 $otherCount = 0
 $unidentifiedCount = 0
@@ -104,6 +104,100 @@ foreach ($record in $visibleRecords) {
         $record.Color = $otherColor
         $otherCount++
     }
+}
+
+function Get-DistanceKilometers {
+    param(
+        [double]$Latitude1,
+        [double]$Longitude1,
+        [double]$Latitude2,
+        [double]$Longitude2
+    )
+
+    $radians = [math]::PI / 180.0
+    $lat1 = $Latitude1 * $radians
+    $lat2 = $Latitude2 * $radians
+    $deltaLat = ($Latitude2 - $Latitude1) * $radians
+    $deltaLon = ($Longitude2 - $Longitude1) * $radians
+    $a = [math]::Pow([math]::Sin($deltaLat / 2.0), 2) +
+        [math]::Cos($lat1) * [math]::Cos($lat2) *
+        [math]::Pow([math]::Sin($deltaLon / 2.0), 2)
+    $a = [math]::Min(1.0, [math]::Max(0.0, $a))
+
+    return 6371.0088 * 2.0 * [math]::Atan2([math]::Sqrt($a), [math]::Sqrt(1.0 - $a))
+}
+
+$clusterRadiusKm = 5.0
+$plotClusters = New-Object 'System.Collections.Generic.List[object]'
+$speciesGroups = @(
+    $visibleRecords |
+        Where-Object { $_.Rank -eq 'SPECIES' -and -not [string]::IsNullOrWhiteSpace($_.Species) } |
+        Group-Object -Property Species
+)
+foreach ($speciesGroup in $speciesGroups) {
+    $speciesClusters = New-Object 'System.Collections.Generic.List[object]'
+    foreach ($record in $speciesGroup.Group) {
+        $nearestCluster = $null
+        $nearestCenterDistance = [double]::PositiveInfinity
+        foreach ($cluster in $speciesClusters) {
+            $maxMemberDistance = 0.0
+            foreach ($member in $cluster.Members) {
+                $memberDistance = Get-DistanceKilometers `
+                    -Latitude1 $record.Latitude -Longitude1 $record.Longitude `
+                    -Latitude2 $member.Latitude -Longitude2 $member.Longitude
+                $maxMemberDistance = [math]::Max($maxMemberDistance, $memberDistance)
+                if ($maxMemberDistance -gt $clusterRadiusKm) {
+                    break
+                }
+            }
+
+            if ($maxMemberDistance -le $clusterRadiusKm) {
+                $centerDistance = Get-DistanceKilometers `
+                    -Latitude1 $record.Latitude -Longitude1 $record.Longitude `
+                    -Latitude2 $cluster.Latitude -Longitude2 $cluster.Longitude
+                if ($centerDistance -lt $nearestCenterDistance) {
+                    $nearestCluster = $cluster
+                    $nearestCenterDistance = $centerDistance
+                }
+            }
+        }
+
+        if ($null -eq $nearestCluster) {
+            $members = New-Object 'System.Collections.Generic.List[object]'
+            $members.Add($record)
+            $speciesClusters.Add([pscustomobject]@{
+                Latitude  = $record.Latitude
+                Longitude = $record.Longitude
+                Species   = $record.Species
+                Category  = $record.Category
+                Color     = $record.Color
+                Count     = 1
+                Members   = $members
+            })
+        }
+        else {
+            $previousCount = $nearestCluster.Count
+            $nearestCluster.Latitude = (($nearestCluster.Latitude * $previousCount) + $record.Latitude) / ($previousCount + 1)
+            $nearestCluster.Longitude = (($nearestCluster.Longitude * $previousCount) + $record.Longitude) / ($previousCount + 1)
+            $nearestCluster.Count++
+            $nearestCluster.Members.Add($record)
+        }
+    }
+
+    foreach ($cluster in $speciesClusters) {
+        $plotClusters.Add($cluster)
+    }
+}
+
+foreach ($record in $visibleRecords | Where-Object { $_.Category -eq 'Nao identificada' }) {
+    $plotClusters.Add([pscustomobject]@{
+        Latitude  = $record.Latitude
+        Longitude = $record.Longitude
+        Species   = ''
+        Category  = $record.Category
+        Color     = $record.Color
+        Count     = 1
+    })
 }
 
 # Natural Earth supplies the country outlines; the occurrence coordinates stay unchanged.
@@ -196,19 +290,30 @@ foreach ($feature in $map.features) {
 
 $pointLayers = @(
     [pscustomobject]@{ Category = 'Nao identificada'; Opacity = '0.55'; Radius = '2.5' }
-    [pscustomobject]@{ Category = 'Demais espécies'; Opacity = '0.48'; Radius = '2.5' }
+    [pscustomobject]@{ Category = 'Demais espécies'; Opacity = '0.8'; Radius = '2.5' }
 )
 foreach ($species in $topSpecies) {
     $pointLayers += [pscustomobject]@{ Category = $species.Name; Opacity = '0.9'; Radius = '2.5' }
 }
 foreach ($layer in $pointLayers) {
-    foreach ($record in $visibleRecords) {
-        if ($record.Category -ne $layer.Category) {
+    foreach ($cluster in $plotClusters) {
+        if ($cluster.Category -ne $layer.Category) {
             continue
         }
-        $x = Convert-LongitudeToX $record.Longitude
-        $y = Convert-LatitudeToY $record.Latitude
-        $svg.Add('<circle cx="' + (Format-Number $x) + '" cy="' + (Format-Number $y) + '" r="' + $layer.Radius + '" fill="' + $record.Color + '" fill-opacity="' + $layer.Opacity + '"/>')
+        $x = Convert-LongitudeToX $cluster.Longitude
+        $y = Convert-LatitudeToY $cluster.Latitude
+        $radius = [double]$layer.Radius
+        if ($cluster.Count -gt 1) {
+            $radius = [math]::Min(12.0, 2.5 + (2.0 * [math]::Sqrt($cluster.Count - 1)))
+        }
+        if ($cluster.Count -gt 1) {
+            $label = [System.Security.SecurityElement]::Escape($cluster.Species) + ': ' +
+                $cluster.Count.ToString('N0', $culture) + ' registros agrupados em ate 5 km'
+        }
+        else {
+            $label = [System.Security.SecurityElement]::Escape($cluster.Species)
+        }
+        $svg.Add('<circle cx="' + (Format-Number $x) + '" cy="' + (Format-Number $y) + '" r="' + (Format-Number $radius) + '" fill="' + $cluster.Color + '" fill-opacity="' + $layer.Opacity + '"><title>' + $label + '</title></circle>')
     }
 }
 $svg.Add('</g>')
@@ -238,6 +343,8 @@ $svg.Add('<text class="small" x="' + (Format-Number $legendLeft) + '" y="' + (Fo
 $svg.Add('<text class="small" x="' + (Format-Number $legendLeft) + '" y="' + (Format-Number ($noteY + 37)) + '">ou sem esp&#233;cie informada.</text>')
 $svg.Add('<text class="small" x="' + (Format-Number $legendLeft) + '" y="' + (Format-Number ($noteY + 62)) + '">O CSV nao identifica o bioma; nao foi aplicado</text>')
 $svg.Add('<text class="small" x="' + (Format-Number $legendLeft) + '" y="' + (Format-Number ($noteY + 79)) + '">filtro espacial pelo limite da Mata Atlantica.</text>')
+$svg.Add('<text class="small" x="' + (Format-Number $legendLeft) + '" y="' + (Format-Number ($noteY + 104)) + '">Circulos maiores agrupam registros da mesma especie</text>')
+$svg.Add('<text class="small" x="' + (Format-Number $legendLeft) + '" y="' + (Format-Number ($noteY + 121)) + '">a ate 5 km; o tamanho representa a quantidade.</text>')
 
 $stateChartCenterX = 1010.0
 $stateChartCenterY = 375.0
