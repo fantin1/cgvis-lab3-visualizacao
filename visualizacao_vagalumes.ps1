@@ -51,7 +51,7 @@ foreach ($row in $rows) {
     $records.Add([pscustomobject]@{
         Latitude  = $latitude
         Longitude = $longitude
-        Color     = '#0072B2'
+        Color     = '#ffffff'
     })
 }
 
@@ -164,22 +164,22 @@ $svg.Add('<?xml version="1.0" encoding="UTF-8"?>')
 $svg.Add("<svg xmlns=""http://www.w3.org/2000/svg"" width=""$svgWidth"" height=""$svgHeight"" viewBox=""0 0 $svgWidth $svgHeight"">")
 $svg.Add('<title>Registros de vaga-lumes no Brasil</title>')
 $svg.Add('<desc>Mapa de registros georreferenciados com circulos agrupados por proximidade, raio proporcional a quantidade e opacidade de 20%. Grafico de setores com registros por estado.</desc>')
-$svg.Add('<style>text{font-family:Arial,Helvetica,sans-serif;fill:#25343a}.title{font-size:30px;font-weight:700}.subtitle{font-size:15px;fill:#52636a}.legend-title{font-size:18px;font-weight:700}.legend-text{font-size:14px}.state-text{font-size:12px}.small{font-size:12px;fill:#52636a}.grid-label{font-size:11px;fill:#718087}</style>')
-$svg.Add('<rect width="100%" height="100%" fill="#ffffff"/>')
+$svg.Add('<style>text{font-family:Arial,Helvetica,sans-serif;fill:#F8FAFC}.title{font-size:30px;font-weight:700}.subtitle{font-size:15px;fill:#CBD5E1}.legend-title{font-size:18px;font-weight:700}.legend-text{font-size:14px}.state-text{font-size:12px}.small{font-size:12px;fill:#CBD5E1}.grid-label{font-size:11px;fill:#94A3B8}</style>')
+$svg.Add('<rect width="100%" height="100%" fill="#0B1116"/>')
 $svg.Add('<defs><clipPath id="map-clip"><rect x="' + (Format-Number $mapLeft) + '" y="' + (Format-Number $mapTop) + '" width="' + (Format-Number $mapWidth) + '" height="' + (Format-Number $mapHeight) + '"/></clipPath></defs>')
 $svg.Add('<text class="title" x="50" y="52">Registros de vaga-lumes no Brasil</text>')
 $svg.Add('<text class="subtitle" x="50" y="78">Registros georreferenciados; opacidade de 20% para destacar sobreposi&#231;&#245;es.</text>')
 $svg.Add('<text class="small" x="50" y="98">Exibidos: ' + $visibleRecords.Count.ToString('N0', $culture) + ' de ' + $records.Count.ToString('N0', $culture) + ' coordenadas v&#225;lidas</text>')
-$svg.Add('<rect x="' + (Format-Number $mapLeft) + '" y="' + (Format-Number $mapTop) + '" width="' + (Format-Number $mapWidth) + '" height="' + (Format-Number $mapHeight) + '" fill="#EFF5F8"/>')
+$svg.Add('<rect x="' + (Format-Number $mapLeft) + '" y="' + (Format-Number $mapTop) + '" width="' + (Format-Number $mapWidth) + '" height="' + (Format-Number $mapHeight) + '" fill="#17212B"/>')
 
 foreach ($longitude in -55, -50, -45, -40, -35) {
     $x = Convert-LongitudeToX $longitude
-    $svg.Add('<line x1="' + (Format-Number $x) + '" y1="' + (Format-Number $mapTop) + '" x2="' + (Format-Number $x) + '" y2="' + (Format-Number ($mapTop + $mapHeight)) + '" stroke="#D8E1E4" stroke-width="1"/>')
+    $svg.Add('<line x1="' + (Format-Number $x) + '" y1="' + (Format-Number $mapTop) + '" x2="' + (Format-Number $x) + '" y2="' + (Format-Number ($mapTop + $mapHeight)) + '" stroke="#374151" stroke-width="1"/>')
     $svg.Add('<text class="grid-label" text-anchor="middle" x="' + (Format-Number $x) + '" y="' + (Format-Number ($mapTop + $mapHeight + 20)) + '">' + [math]::Abs($longitude) + '&#176;W</text>')
 }
 foreach ($latitude in -30, -25, -20, -15, -10, -5) {
     $y = Convert-LatitudeToY $latitude
-    $svg.Add('<line x1="' + (Format-Number $mapLeft) + '" y1="' + (Format-Number $y) + '" x2="' + (Format-Number ($mapLeft + $mapWidth)) + '" y2="' + (Format-Number $y) + '" stroke="#D8E1E4" stroke-width="1"/>')
+    $svg.Add('<line x1="' + (Format-Number $mapLeft) + '" y1="' + (Format-Number $y) + '" x2="' + (Format-Number ($mapLeft + $mapWidth)) + '" y2="' + (Format-Number $y) + '" stroke="#374151" stroke-width="1"/>')
     $svg.Add('<text class="grid-label" text-anchor="end" x="' + (Format-Number ($mapLeft - 10)) + '" y="' + (Format-Number ($y + 4)) + '">' + [math]::Abs($latitude) + '&#176;S</text>')
 }
 
@@ -215,8 +215,8 @@ foreach ($feature in $map.features) {
             }
             if (-not $firstPoint) {
                 [void]$path.Append(' Z')
-                $fill = if ($feature.properties.ADMIN -eq 'Brazil') { '#E8EFE4' } else { '#F5F3EE' }
-                $svg.Add('<path d="' + $path.ToString() + '" fill="' + $fill + '" stroke="#AEBAB6" stroke-width="0.8" fill-rule="evenodd"/>')
+                $fill = if ($feature.properties.ADMIN -eq 'Brazil') { '#26352F' } else { '#202A33' }
+                $svg.Add('<path d="' + $path.ToString() + '" fill="' + $fill + '" stroke="#64748B" stroke-width="0.8" fill-rule="evenodd"/>')
             }
         }
     }
@@ -238,10 +238,10 @@ foreach ($cluster in $plotClusters) {
     $svg.Add('<circle cx="' + (Format-Number $x) + '" cy="' + (Format-Number $y) + '" r="' + (Format-Number $radius) + '" fill="' + $cluster.Color + '" fill-opacity="0.2"><title>' + $label + '</title></circle>')
 }
 $svg.Add('</g>')
-$svg.Add('<rect x="' + (Format-Number $mapLeft) + '" y="' + (Format-Number $mapTop) + '" width="' + (Format-Number $mapWidth) + '" height="' + (Format-Number $mapHeight) + '" fill="none" stroke="#718087" stroke-width="1"/>')
+$svg.Add('<rect x="' + (Format-Number $mapLeft) + '" y="' + (Format-Number $mapTop) + '" width="' + (Format-Number $mapWidth) + '" height="' + (Format-Number $mapHeight) + '" fill="none" stroke="#94A3B8" stroke-width="1"/>')
 
 $svg.Add('<text class="legend-title" x="' + (Format-Number $legendLeft) + '" y="' + (Format-Number $legendTop) + '">Registros georreferenciados</text>')
-$svg.Add('<circle cx="' + (Format-Number ($legendLeft + 8)) + '" cy="220" r="5" fill="#0072B2"/>')
+$svg.Add('<circle cx="' + (Format-Number ($legendLeft + 8)) + '" cy="220" r="5" fill="#ffdc6a"/>')
 $svg.Add('<text class="legend-text" x="' + (Format-Number ($legendLeft + 24)) + '" y="225">' + $visibleRecords.Count.ToString('N0', $culture) + ' registros</text>')
 $noteY = $legendTop + 400
 $svg.Add('<text class="small" x="' + (Format-Number $legendLeft) + '" y="' + (Format-Number $noteY) + '">Circulos maiores agrupam registros a ate 5 km;</text>')
@@ -286,7 +286,7 @@ for ($i = 0; $i -lt $stateCounts.Count; $i++) {
     $stateName = [System.Security.SecurityElement]::Escape($state.Name)
     $stateCountText = $state.Count.ToString('N0', $culture)
     $statePercent = (100.0 * $state.Count / $stateTotal).ToString('0.0', $culture)
-    $svg.Add('<path d="' + $slicePath + '" fill="' + $sliceColor + '" stroke="#ffffff" stroke-width="1.5"><title>' + $stateName + ': ' + $stateCountText + ' (' + $statePercent + '%)</title></path>')
+    $svg.Add('<path d="' + $slicePath + '" fill="' + $sliceColor + '" stroke="#0B1116" stroke-width="1.5"><title>' + $stateName + ': ' + $stateCountText + ' (' + $statePercent + '%)</title></path>')
     $svg.Add('<rect x="' + (Format-Number $stateLegendX) + '" y="' + (Format-Number ($stateLegendY - 9)) + '" width="11" height="11" rx="2" fill="' + $sliceColor + '"/>')
     $svg.Add('<text class="state-text" x="' + (Format-Number ($stateLegendX + 18)) + '" y="' + (Format-Number $stateLegendY) + '">' + $stateName + ' (' + $stateCountText + ', ' + $statePercent + '%)</text>')
     $stateLegendY += 22
