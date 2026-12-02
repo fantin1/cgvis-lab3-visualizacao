@@ -1,13 +1,13 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1044" height="768" viewBox="0 0 1044 768">
-<title>Registros de vaga-lumes na Mata AtlÃ¢ntica Brasileira</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1044" height="793" viewBox="0 0 1044 793">
+<title>Registros de vaga-lumes na Mata Atl&#226;ntica Brasileira</title>
 <desc>Mapa de registros georreferenciados com circulos agrupados por proximidade, raio proporcional a quantidade e opacidade de 20%. Grafico de setores com registros por estado.</desc>
 <style>text{font-family:Arial,Helvetica,sans-serif;fill:#F8FAFC}.title{font-size:30px;font-weight:700}.subtitle{font-size:15px;fill:#CBD5E1}.legend-title{font-size:18px;font-weight:700}.legend-text{font-size:14px}.state-text{font-size:12px}.small{font-size:12px;fill:#CBD5E1}.grid-label{font-size:11px;fill:#94A3B8}</style>
 <rect width="100%" height="100%" fill="#0B1116"/>
 <defs><clipPath id="map-clip"><rect x="48" y="108" width="474" height="580"/></clipPath></defs>
-<text class="title" x="48" y="52">Registros de vaga-lumes na Mata AtlÃ¢ntica Brasileira</text>
-<text class="subtitle" x="48" y="72">Registros Georreferenciados: 3,010</text>
-<text class="small" x="48" y="96">Exibidos: 3,010 de 3,010 coordenadas v&#225;lidas</text>
+<text class="title" x="48" y="52">Registros de vaga-lumes na Mata Atl&#226;ntica Brasileira</text>
+<text class="subtitle" x="48" y="78">Registros Georreferenciados: 3,010</text>
+<text class="subtitle" x="48" y="98">Dados obtidos de cole&#231;&#245;es entomol&#243;gicas datadas de 1885 a 2019</text>
 <rect x="48" y="108" width="474" height="580" fill="#17212B"/>
 <line x1="102.69" y1="108" x2="102.69" y2="688" stroke="#374151" stroke-width="1"/>
 <text class="grid-label" text-anchor="middle" x="102.69" y="708">55&#176;W</text>
@@ -746,53 +746,54 @@
 <circle cx="221.45" cy="569.84" r="2.5" fill="#ffffff" fill-opacity="0.2"><title>Um registro</title></circle>
 </g>
 <rect x="48" y="108" width="474" height="580" fill="none" stroke="#94A3B8" stroke-width="1"/>
-<text class="legend-title" x="560" y="132">Ocorrencias por estado</text>
-<path d="M 678 272 L 678 154 A 118 118 0 0 1 717.38 383.24 Z" fill="#1B9E77" stroke="#0B1116" stroke-width="1.5"><title>Rio de Janeiro: 1,342 ocorrencias (44.6%)</title></path>
+<text class="small" x="560" y="710">Cita&#231;&#227;o: Vaz S, Mendes M, Khattar G, Macedo M, Ronquillo C,</text>
+<text class="small" x="560" y="723">Zarzo-Arias A, Hortal J, Silveira L (2026). Firefly (Coleoptera:</text>
+<text class="small" x="560" y="736">Lampyridae) species from the Atlantic Forest hotspot, Brazil.</text>
+<text class="small" x="560" y="749">Version 1.19. Museu Nacional / UFRJ. Occurrence dataset</text>
+<text class="small" x="560" y="762">https://doi.org/10.15468/p7qfev accessed via GBIF.org on 2026-12-02.</text>
+<text class="legend-title" x="560" y="132">Ocorr&#234;ncias por estado</text>
+<path d="M 678 272 L 678 154 A 118 118 0 0 1 717.38 383.24 Z" fill="#1B9E77" stroke="#0B1116" stroke-width="1.5"><title>Rio de Janeiro: 1,342 ocorr&#234;ncias (44.6%)</title></path>
 <rect x="825" y="161" width="11" height="11" rx="2" fill="#1B9E77"/>
 <text class="state-text" x="843" y="170">Rio de Janeiro (1,342 - 44.6%)</text>
-<path d="M 678 272 L 717.38 383.24 A 118 118 0 0 1 581.6 340.06 Z" fill="#D95F02" stroke="#0B1116" stroke-width="1.5"><title>Sao Paulo: 621 ocorrencias (20.6%)</title></path>
+<path d="M 678 272 L 717.38 383.24 A 118 118 0 0 1 581.6 340.06 Z" fill="#D95F02" stroke="#0B1116" stroke-width="1.5"><title>Sao Paulo: 621 ocorr&#234;ncias (20.6%)</title></path>
 <rect x="825" y="183" width="11" height="11" rx="2" fill="#D95F02"/>
 <text class="state-text" x="843" y="192">Sao Paulo (621 - 20.6%)</text>
-<path d="M 678 272 L 581.6 340.06 A 118 118 0 0 1 564.97 238.12 Z" fill="#7570B3" stroke="#0B1116" stroke-width="1.5"><title>Parana: 434 ocorrencias (14.4%)</title></path>
+<path d="M 678 272 L 581.6 340.06 A 118 118 0 0 1 564.97 238.12 Z" fill="#7570B3" stroke="#0B1116" stroke-width="1.5"><title>Parana: 434 ocorr&#234;ncias (14.4%)</title></path>
 <rect x="825" y="205" width="11" height="11" rx="2" fill="#7570B3"/>
 <text class="state-text" x="843" y="214">Parana (434 - 14.4%)</text>
-<path d="M 678 272 L 564.97 238.12 A 118 118 0 0 1 585.59 198.62 Z" fill="#E7298A" stroke="#0B1116" stroke-width="1.5"><title>Minas Gerais: 182 ocorrencias (6.0%)</title></path>
+<path d="M 678 272 L 564.97 238.12 A 118 118 0 0 1 585.59 198.62 Z" fill="#E7298A" stroke="#0B1116" stroke-width="1.5"><title>Minas Gerais: 182 ocorr&#234;ncias (6.0%)</title></path>
 <rect x="825" y="227" width="11" height="11" rx="2" fill="#E7298A"/>
 <text class="state-text" x="843" y="236">Minas Gerais (182 - 6.0%)</text>
-<path d="M 678 272 L 585.59 198.62 A 118 118 0 0 1 611.66 174.41 Z" fill="#66A61E" stroke="#0B1116" stroke-width="1.5"><title>Santa Catarina: 145 ocorrencias (4.8%)</title></path>
+<path d="M 678 272 L 585.59 198.62 A 118 118 0 0 1 611.66 174.41 Z" fill="#66A61E" stroke="#0B1116" stroke-width="1.5"><title>Santa Catarina: 145 ocorr&#234;ncias (4.8%)</title></path>
 <rect x="825" y="249" width="11" height="11" rx="2" fill="#66A61E"/>
 <text class="state-text" x="843" y="258">Santa Catarina (145 - 4.8%)</text>
-<path d="M 678 272 L 611.66 174.41 A 118 118 0 0 1 638.16 160.93 Z" fill="#E6AB02" stroke="#0B1116" stroke-width="1.5"><title>Espirito Santo: 121 ocorrencias (4.0%)</title></path>
+<path d="M 678 272 L 611.66 174.41 A 118 118 0 0 1 638.16 160.93 Z" fill="#E6AB02" stroke="#0B1116" stroke-width="1.5"><title>Espirito Santo: 121 ocorr&#234;ncias (4.0%)</title></path>
 <rect x="825" y="271" width="11" height="11" rx="2" fill="#E6AB02"/>
 <text class="state-text" x="843" y="280">Espirito Santo (121 - 4.0%)</text>
-<path d="M 678 272 L 638.16 160.93 A 118 118 0 0 1 657.9 155.72 Z" fill="#A6761D" stroke="#0B1116" stroke-width="1.5"><title>Pernambuco: 83 ocorrencias (2.8%)</title></path>
+<path d="M 678 272 L 638.16 160.93 A 118 118 0 0 1 657.9 155.72 Z" fill="#A6761D" stroke="#0B1116" stroke-width="1.5"><title>Pernambuco: 83 ocorr&#234;ncias (2.8%)</title></path>
 <rect x="825" y="293" width="11" height="11" rx="2" fill="#A6761D"/>
 <text class="state-text" x="843" y="302">Pernambuco (83 - 2.8%)</text>
-<path d="M 678 272 L 657.9 155.72 A 118 118 0 0 1 666.69 154.54 Z" fill="#1F78B4" stroke="#0B1116" stroke-width="1.5"><title>Bahia: 36 ocorrencias (1.2%)</title></path>
+<path d="M 678 272 L 657.9 155.72 A 118 118 0 0 1 666.69 154.54 Z" fill="#1F78B4" stroke="#0B1116" stroke-width="1.5"><title>Bahia: 36 ocorr&#234;ncias (1.2%)</title></path>
 <rect x="825" y="315" width="11" height="11" rx="2" fill="#1F78B4"/>
 <text class="state-text" x="843" y="324">Bahia (36 - 1.2%)</text>
-<path d="M 678 272 L 666.69 154.54 A 118 118 0 0 1 673.57 154.08 Z" fill="#B2DF8A" stroke="#0B1116" stroke-width="1.5"><title>Rio Grande do Sul: 28 ocorrencias (0.9%)</title></path>
+<path d="M 678 272 L 666.69 154.54 A 118 118 0 0 1 673.57 154.08 Z" fill="#B2DF8A" stroke="#0B1116" stroke-width="1.5"><title>Rio Grande do Sul: 28 ocorr&#234;ncias (0.9%)</title></path>
 <rect x="825" y="337" width="11" height="11" rx="2" fill="#B2DF8A"/>
 <text class="state-text" x="843" y="346">Rio Grande do Sul (28 - 0.9%)</text>
-<path d="M 678 272 L 673.57 154.08 A 118 118 0 0 1 676.28 154.01 Z" fill="#FB9A99" stroke="#0B1116" stroke-width="1.5"><title>Ceara: 11 ocorrencias (0.4%)</title></path>
+<path d="M 678 272 L 673.57 154.08 A 118 118 0 0 1 676.28 154.01 Z" fill="#FB9A99" stroke="#0B1116" stroke-width="1.5"><title>Ceara: 11 ocorr&#234;ncias (0.4%)</title></path>
 <rect x="825" y="359" width="11" height="11" rx="2" fill="#FB9A99"/>
 <text class="state-text" x="843" y="368">Ceara (11 - 0.4%)</text>
-<path d="M 678 272 L 676.28 154.01 A 118 118 0 0 1 676.77 154.01 Z" fill="#CAB2D6" stroke="#0B1116" stroke-width="1.5"><title>Mato Grosso do Sul: 2 ocorrencias (0.1%)</title></path>
+<path d="M 678 272 L 676.28 154.01 A 118 118 0 0 1 676.77 154.01 Z" fill="#CAB2D6" stroke="#0B1116" stroke-width="1.5"><title>Mato Grosso do Sul: 2 ocorr&#234;ncias (0.1%)</title></path>
 <rect x="825" y="381" width="11" height="11" rx="2" fill="#CAB2D6"/>
 <text class="state-text" x="843" y="390">Mato Grosso do Sul (2 - 0.1%)</text>
-<path d="M 678 272 L 676.77 154.01 A 118 118 0 0 1 677.26 154 Z" fill="#FDBF6F" stroke="#0B1116" stroke-width="1.5"><title>Sergipe: 2 ocorrencias (0.1%)</title></path>
+<path d="M 678 272 L 676.77 154.01 A 118 118 0 0 1 677.26 154 Z" fill="#FDBF6F" stroke="#0B1116" stroke-width="1.5"><title>Sergipe: 2 ocorr&#234;ncias (0.1%)</title></path>
 <rect x="825" y="403" width="11" height="11" rx="2" fill="#FDBF6F"/>
 <text class="state-text" x="843" y="412">Sergipe (2 - 0.1%)</text>
-<path d="M 678 272 L 677.26 154 A 118 118 0 0 1 677.75 154 Z" fill="#B15928" stroke="#0B1116" stroke-width="1.5"><title>Rio Grande do Norte: 2 ocorrencias (0.1%)</title></path>
+<path d="M 678 272 L 677.26 154 A 118 118 0 0 1 677.75 154 Z" fill="#B15928" stroke="#0B1116" stroke-width="1.5"><title>Rio Grande do Norte: 2 ocorr&#234;ncias (0.1%)</title></path>
 <rect x="825" y="425" width="11" height="11" rx="2" fill="#B15928"/>
 <text class="state-text" x="843" y="434">Rio Grande do Norte (2 - 0.1%)</text>
-<path d="M 678 272 L 677.75 154 A 118 118 0 0 1 678 154 Z" fill="#8DD3C7" stroke="#0B1116" stroke-width="1.5"><title>Piaui: 1 ocorrencias (0.0%)</title></path>
+<path d="M 678 272 L 677.75 154 A 118 118 0 0 1 678 154 Z" fill="#8DD3C7" stroke="#0B1116" stroke-width="1.5"><title>Piaui: 1 ocorr&#234;ncias (0.0%)</title></path>
 <rect x="825" y="447" width="11" height="11" rx="2" fill="#8DD3C7"/>
 <text class="state-text" x="843" y="456">Piaui (1 - 0.0%)</text>
-<text class="legend-title" x="560" y="500">Texto placeholder 1</text>
-<text class="small" x="560" y="524">Primeira linha do primeiro paragrafo placeholder.</text>
-<text class="small" x="560" y="542">Segunda linha do primeiro paragrafo placeholder.</text>
-<text class="legend-title" x="560" y="582">Texto placeholder 2</text>
-<text class="small" x="560" y="606">Primeira linha do segundo paragrafo placeholder.</text>
-<text class="small" x="560" y="624">Segunda linha do segundo paragrafo placeholder.</text>
+<text class="small" x="48" y="730">Cada ocorr&#234;ncia representa um registro de esp&#233;cime preservado geolocalizado.</text>
+<text class="small" x="48" y="750">Ocorr&#234;ncias a menos de 5 km de dist&#226;ncia s&#227;o agrupadas em c&#237;rculos maiores.</text>
 </svg>
