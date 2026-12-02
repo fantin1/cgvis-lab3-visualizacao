@@ -160,13 +160,13 @@ function Convert-LatitudeToY([double]$latitude) {
 
 $svg.Add('<?xml version="1.0" encoding="UTF-8"?>')
 $svg.Add("<svg xmlns=""http://www.w3.org/2000/svg"" width=""$svgWidth"" height=""$svgHeight"" viewBox=""0 0 $svgWidth $svgHeight"">")
-$svg.Add('<title>Registros de vaga-lumes no Brasil</title>')
+$svg.Add('<title>Registros de vaga-lumes na Mata Atlântica Brasileira</title>')
 $svg.Add('<desc>Mapa de registros georreferenciados com circulos agrupados por proximidade, raio proporcional a quantidade e opacidade de 20%. Grafico de setores com registros por estado.</desc>')
 $svg.Add('<style>text{font-family:Arial,Helvetica,sans-serif;fill:#F8FAFC}.title{font-size:30px;font-weight:700}.subtitle{font-size:15px;fill:#CBD5E1}.legend-title{font-size:18px;font-weight:700}.legend-text{font-size:14px}.state-text{font-size:12px}.small{font-size:12px;fill:#CBD5E1}.grid-label{font-size:11px;fill:#94A3B8}</style>')
 $svg.Add('<rect width="100%" height="100%" fill="#0B1116"/>')
 $svg.Add('<defs><clipPath id="map-clip"><rect x="' + (Format-Number $mapLeft) + '" y="' + (Format-Number $mapTop) + '" width="' + (Format-Number $mapWidth) + '" height="' + (Format-Number $mapHeight) + '"/></clipPath></defs>')
-$svg.Add('<text class="title" x="48" y="52">Registros de vaga-lumes no Brasil</text>')
-$svg.Add('<text class="subtitle" x="48" y="72">Registros georreferenciados; opacidade de 20% para destacar sobreposi&#231;&#245;es.</text>')
+$svg.Add('<text class="title" x="48" y="52">Registros de vaga-lumes na Mata Atlântica Brasileira</text>')
+$svg.Add('<text class="subtitle" x="48" y="72">Registros Georreferenciados: ' + $visibleRecords.Count.ToString('N0', $culture) + '</text>')
 $svg.Add('<text class="small" x="48" y="96">Exibidos: ' + $visibleRecords.Count.ToString('N0', $culture) + ' de ' + $records.Count.ToString('N0', $culture) + ' coordenadas v&#225;lidas</text>')
 $svg.Add('<rect x="' + (Format-Number $mapLeft) + '" y="' + (Format-Number $mapTop) + '" width="' + (Format-Number $mapWidth) + '" height="' + (Format-Number $mapHeight) + '" fill="#17212B"/>')
 
